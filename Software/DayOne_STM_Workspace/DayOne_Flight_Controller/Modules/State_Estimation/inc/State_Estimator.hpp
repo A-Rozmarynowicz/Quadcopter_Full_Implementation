@@ -33,9 +33,9 @@ public:
 			SPI_BUS_STRUCTURE &imu_spi,
 			SPI_BUS_STRUCTURE &magnetometer_spi);
 
-	bool SPI_DMA_TxCompleteCallback();
-	bool SPI_DMA_TxRxCompleteCallback();
-	bool SPI_DMA_ErrorCallback();
+	bool SPI_DMA_TxCompleteCallback(SPI_HandleTypeDef *hspi);
+	bool SPI_DMA_TxRxCompleteCallback(SPI_HandleTypeDef *hspi);
+	bool SPI_DMA_ErrorCallback(SPI_HandleTypeDef *hspi);
 	bool GPIO_EXTI_Callback(uint16_t GPIO_Pin);
 
 	void Task_1ms();

@@ -1,5 +1,6 @@
 #include "State_Estimation/inc/State_Estimator.hpp"
 #include "Configuration/inc/Sensor_Config.hpp"
+#include "main.h"
 
 #pragma region Setup
 
@@ -74,23 +75,58 @@ bool State_Estimator::_setup_magnetometer(
 
 #pragma region Callbacks
 
-bool State_Estimator::SPI_DMA_TxCompleteCallback()
+bool State_Estimator::SPI_DMA_TxCompleteCallback(SPI_HandleTypeDef *hspi)
 {
+	if (hspi->Instance == SPI1)
+	{
+		imu.DMA_TxCompleteCallback();
+		return true;
+	}
+	if (hspi->Instance == SPI2)
+	{
+		magnetometer.DMA_TxCompleteCallback();
+		return true;
+	}
 	return false;
 }
 
-bool State_Estimator::SPI_DMA_TxRxCompleteCallback()
+bool State_Estimator::SPI_DMA_TxRxCompleteCallback(SPI_HandleTypeDef *hspi)
 {
+	if (hspi->Instance == SPI1)
+	{
+		imu.DMA_TxRxCompleteCallback();
+		return true;
+	}
+	if (hspi->Instance == SPI2)
+	{
+		magnetometer.DMA_TxRxCompleteCallback();
+		return true;
+	}
 	return false;
 }
 
-bool State_Estimator::SPI_DMA_ErrorCallback()
+bool State_Estimator::SPI_DMA_ErrorCallback(SPI_HandleTypeDef *hspi)
 {
+	if (hspi->Instance == SPI1)
+	{
+		imu.DMA_ErrorCallback();
+		return true;
+	}
+	if (hspi->Instance == SPI2)
+	{
+		magnetometer.DMA_ErrorCallback();
+		return true;
+	}
 	return false;
 }
 
 bool State_Estimator::GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 {
+	if (GPIO_Pin == MAGNETOMETER_INTERRUPT_Pin)
+	{
+		magnetometer.Data_Ready_EXTI_Handler();
+		return true;
+	}
 	return false;
 }
 

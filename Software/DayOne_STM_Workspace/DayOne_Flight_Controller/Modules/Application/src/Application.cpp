@@ -36,46 +36,22 @@ extern "C" void App_Process(void)
 
 void HAL_SPI_TxCpltCallback(SPI_HandleTypeDef *hspi)
 {
-	if (hspi->Instance == SPI1)
-	{
-		imu.DMA_TxCompleteCallback();
-	}
-	if (hspi->Instance == SPI2)
-	{
-		magnetometer.DMA_TxCompleteCallback();
-	}
+	if (state_estimator.SPI_DMA_TxCompleteCallback(hspi)) {return;}
 }
 
 void HAL_SPI_TxRxCpltCallback(SPI_HandleTypeDef *hspi)
 {
-	if (hspi->Instance == SPI1)
-	{
-		imu.DMA_TxRxCompleteCallback();
-	}
-	if (hspi->Instance == SPI2)
-	{
-		magnetometer.DMA_TxRxCompleteCallback();
-	}
+	if (state_estimator.SPI_DMA_TxRxCompleteCallback(hspi)) {return;}
 }
 
 void HAL_SPI_ErrorCallback(SPI_HandleTypeDef *hspi)
 {
-	if (hspi->Instance == SPI1)
-	{
-		imu.DMA_ErrorCallback();
-	}
-	if (hspi->Instance == SPI2)
-	{
-		magnetometer.DMA_ErrorCallback();
-	}
+	if (state_estimator.SPI_DMA_ErrorCallback(hspi)) {return;}
 }
 
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 {
-	if (GPIO_Pin == MAGNETOMETER_INTERRUPT_Pin)
-	{
-		magnetometer.Data_Ready_EXTI_Handler();
-	}
+	if (state_estimator.GPIO_EXTI_Callback(GPIO_Pin)) {return;}
 }
 
 #pragma region I2C
