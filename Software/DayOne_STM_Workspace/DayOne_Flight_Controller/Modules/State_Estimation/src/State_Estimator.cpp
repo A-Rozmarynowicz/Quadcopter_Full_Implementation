@@ -130,7 +130,7 @@ bool State_Estimator::GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 	return false;
 }
 
-void State_Estimator::Task_1ms()
+void State_Estimator::Sensor_Timer_Callback()
 {
 }
 

@@ -12,6 +12,9 @@ class State_Estimator
 private:
 	bool enabled;
 
+	uint8_t imu_task_counter = 0;
+	const uint8_t IMU_TARGET_TASK_COUNTER = 2;
+
 	Kalman_Filter KF_linear_x, KF_linear_y, KF_linear_z,
 		KF_angular_x, KF_angular_y, KF_angular_z;
 
@@ -38,7 +41,7 @@ public:
 	bool SPI_DMA_ErrorCallback(SPI_HandleTypeDef *hspi);
 	bool GPIO_EXTI_Callback(uint16_t GPIO_Pin);
 
-	void Task_1ms();
+	void Sensor_Timer_Callback();
 
 	void Set_Enable(bool en);
 };
