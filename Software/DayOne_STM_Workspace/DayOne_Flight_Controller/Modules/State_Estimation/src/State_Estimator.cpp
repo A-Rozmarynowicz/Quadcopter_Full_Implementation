@@ -130,8 +130,33 @@ bool State_Estimator::GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 	return false;
 }
 
-void State_Estimator::Sensor_Timer_Callback()
+void Sensor_Timer_Callback_Half_Cycle()
 {
+
+}
+
+void State_Estimator::Sensor_Timer_Callback_Full_Cycle()
+{
+	magnetometer.Task_Perform_Transaction();
+	if (magnetometer.Is_Data_Ready())
+	{
+		magnetometer_measurement_ready = magnetometer.Get_Measurement(last_imu_measurement);
+		HAL_GPIO_TogglePin(STATUS_LED_GPIO_Port, STATUS_LED_Pin);
+	}
+
+	if (imu_task_counter == 0)
+	{
+		imu_task_counter = 1;
+		imu.Task_Perform_Transaction();
+		HAL_GPIO_WritePin(STATUS_LED_GPIO_Port, STATUS_LED_Pin, GPIO_PIN_SET);
+	}
+	else
+	{
+		imu_measurement_ready = imu.Get_Measurement(last_imu_measurement);
+		HAL_GPIO_WritePin(STATUS_LED_GPIO_Port, STATUS_LED_Pin, GPIO_PIN_RESET);
+		imu_task_counter = 0;
+		imu.Measurement_Cycle_Finished();
+	}
 }
 
 #pragma endregion

@@ -21,6 +21,11 @@ private:
 	IMU imu;
 	Magnetometer magnetometer;
 
+	IMU_Measurement last_imu_measurement;
+	Magnetometer_Measurement last_magnetometer_measurement;
+	bool imu_measurement_ready = false;
+	bool magnetometer_measurement_ready = false;
+
 	bool _setup_imu(
 			SPI_BUS_STRUCTURE &imu_spi,
 			IMU_UPDATE_RATES_ENUM imu_update_rate,
@@ -41,7 +46,8 @@ public:
 	bool SPI_DMA_ErrorCallback(SPI_HandleTypeDef *hspi);
 	bool GPIO_EXTI_Callback(uint16_t GPIO_Pin);
 
-	void Sensor_Timer_Callback();
+	void Sensor_Timer_Callback_Half_Cycle();
+	void Sensor_Timer_Callback_Full_Cycle();
 
 	void Set_Enable(bool en);
 };
