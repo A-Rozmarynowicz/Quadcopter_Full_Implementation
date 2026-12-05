@@ -35,6 +35,9 @@ private:
 	bool _setup_magnetometer(
 			SPI_BUS_STRUCTURE &magnetometer_spi,
 			MAGNETOMETER_UPDATE_RATES_ENUM magnetometer_update_rate);
+
+	void _fuse_imu();
+	void _fuse_magnetometer();
 public:
 	bool Initialize();
 	bool Initialize_Sensors(

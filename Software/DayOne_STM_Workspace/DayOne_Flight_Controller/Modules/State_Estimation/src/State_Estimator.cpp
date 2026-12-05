@@ -130,9 +130,24 @@ bool State_Estimator::GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 	return false;
 }
 
-void Sensor_Timer_Callback_Half_Cycle()
+void State_Estimator::Sensor_Timer_Callback_Half_Cycle()
 {
-
+	if (imu_measurement_ready)
+	{
+		_fuse_imu();
+	}
+	else
+	{
+		int check = 2+5;
+	}
+	if (magnetometer_measurement_ready)
+	{
+		_fuse_magnetometer();
+	}
+	else
+	{
+		int check = 2+5;
+	}
 }
 
 void State_Estimator::Sensor_Timer_Callback_Full_Cycle()
@@ -160,6 +175,16 @@ void State_Estimator::Sensor_Timer_Callback_Full_Cycle()
 }
 
 #pragma endregion
+
+void State_Estimator::_fuse_imu()
+{
+
+}
+
+void State_Estimator::_fuse_magnetometer()
+{
+
+}
 
 #pragma region Settings
 
