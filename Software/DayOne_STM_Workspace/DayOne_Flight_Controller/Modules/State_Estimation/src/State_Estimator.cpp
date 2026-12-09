@@ -132,9 +132,22 @@ bool State_Estimator::GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 
 void State_Estimator::Sensor_Timer_Callback_Half_Cycle()
 {
+	if (imu_measurement_ready && magnetometer_measurement_ready)
+	{
+		if (current_imu_ticks < current_magnetometer_ticks) // najpierw był imu
+		{
+			uint32_t dt_ticks = current_imu_ticks - last_imu_ticks;
+			float dt = dt_ticks * 0.001f;
+			_fuse_imu();
+			dt_ticks = HAL_
+		}
+	}
+
+
 	if (imu_measurement_ready)
 	{
 		_fuse_imu();
+		imu_measurement_ready = false;
 	}
 	else
 	{
@@ -143,10 +156,10 @@ void State_Estimator::Sensor_Timer_Callback_Half_Cycle()
 	if (magnetometer_measurement_ready)
 	{
 		_fuse_magnetometer();
+		magnetometer_measurement_ready = false;
 	}
 	else
 	{
-		int check = 2+5;
 	}
 }
 
@@ -156,7 +169,10 @@ void State_Estimator::Sensor_Timer_Callback_Full_Cycle()
 	if (magnetometer.Is_Data_Ready())
 	{
 		magnetometer_measurement_ready = magnetometer.Get_Measurement(last_imu_measurement);
-		HAL_GPIO_TogglePin(STATUS_LED_GPIO_Port, STATUS_LED_Pin);
+		if (magnetometer_measurement_ready)
+		{
+			current_magnetometer_ticks = HAL_GetTick();
+		}
 	}
 
 	if (imu_task_counter == 0)
@@ -168,6 +184,10 @@ void State_Estimator::Sensor_Timer_Callback_Full_Cycle()
 	else
 	{
 		imu_measurement_ready = imu.Get_Measurement(last_imu_measurement);
+		if (imu_measurement_ready)
+		{
+			current_imu_ticks = HAL_GetTick();
+		}
 		HAL_GPIO_WritePin(STATUS_LED_GPIO_Port, STATUS_LED_Pin, GPIO_PIN_RESET);
 		imu_task_counter = 0;
 		imu.Measurement_Cycle_Finished();
@@ -176,20 +196,72 @@ void State_Estimator::Sensor_Timer_Callback_Full_Cycle()
 
 #pragma endregion
 
-void State_Estimator::_fuse_imu()
+void State_Estimator::_fuse_imu(float variance, float (&dt_array)[DT_POWER_ARRAY_LENGTH])
 {
+	KF_linear_x.Measurement_Received(
+			last_imu_measurement.acc_x,
+			MEASUREMENT_ORDER::D_2TH,
+			variance,
+			dt_array);
+
+	KF_linear_y.Measurement_Received(
+			last_imu_measurement.acc_y,
+			MEASUREMENT_ORDER::D_2TH,
+			variance,
+			dt_array);
+
+	KF_linear_z.Measurement_Received(
+			last_imu_measurement.acc_z,
+			MEASUREMENT_ORDER::D_2TH,
+			variance,
+			dt_array);
+
+	KF_angular_x.Measurement_Received(
+			last_imu_measurement.gyro_x,
+			MEASUREMENT_ORDER::D_2TH,
+			variance,
+			dt_array);
+
+	KF_angular_y.Measurement_Received(
+			last_imu_measurement.gyro_y,
+			MEASUREMENT_ORDER::D_2TH,
+			variance,
+			dt_array);
+
+	KF_angular_z.Measurement_Received(
+			last_imu_measurement.gyro_z,
+			MEASUREMENT_ORDER::D_2TH,
+			variance,
+			dt_array);
 
 }
 
-void State_Estimator::_fuse_magnetometer()
+void State_Estimator::_fuse_magnetometer(float variance, float (&dt_array)[DT_POWER_ARRAY_LENGTH])
 {
+	KF_angular_x.Measurement_Received(
+			last_magnetometer_measurement.mag_x,
+			MEASUREMENT_ORDER::D_0TH,
+			variance,
+			dt_array);
 
+	KF_angular_y.Measurement_Received(
+			last_magnetometer_measurement.mag_y,
+			MEASUREMENT_ORDER::D_0TH,
+			variance,
+			dt_array);
+
+	KF_angular_z.Measurement_Received(
+			last_magnetometer_measurement.mag_z,
+			MEASUREMENT_ORDER::D_0TH,
+			variance,
+			dt_array);
 }
 
 #pragma region Settings
 
 void State_Estimator::Set_Enable(bool en)
 {
+
 }
 
 #pragma endregion

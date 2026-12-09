@@ -5,7 +5,7 @@
 #include "Sensors/inc/Magnetometer.hpp"
 #include "State_Estimation/inc/Kalman_Filter.hpp"
 #include "Communication/inc/Bus_Structures.hpp"
-
+#include "State_Estimation/inc/Measurement_Utils.hpp"
 
 class State_Estimator
 {
@@ -20,6 +20,16 @@ private:
 
 	IMU imu;
 	Magnetometer magnetometer;
+
+	uint32_t last_magnetometer_ticks = 0;
+	uint32_t last_imu_ticks = 0;
+	uint32_t current_magnetometer_ticks = 0;
+	uint32_t current_imu_ticks = 0;
+
+	uint32_t last_angular_ticks = 0;
+	uint32_t last_linear_ticks = 0;
+	uint32_t current_angular_ticks = 0;
+	uint32_t current_linear_ticks = 0;
 
 	IMU_Measurement last_imu_measurement;
 	Magnetometer_Measurement last_magnetometer_measurement;
@@ -36,8 +46,8 @@ private:
 			SPI_BUS_STRUCTURE &magnetometer_spi,
 			MAGNETOMETER_UPDATE_RATES_ENUM magnetometer_update_rate);
 
-	void _fuse_imu();
-	void _fuse_magnetometer();
+	void _fuse_imu(float variance, float (&dt_array)[DT_POWER_ARRAY_LENGTH]);
+	void _fuse_magnetometer(float variance, float (&dt_array)[DT_POWER_ARRAY_LENGTH]);
 public:
 	bool Initialize();
 	bool Initialize_Sensors(

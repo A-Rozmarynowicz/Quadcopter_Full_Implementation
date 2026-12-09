@@ -9,7 +9,7 @@ class Kalman_Filter
 private:
 	static constexpr uint8_t DIM = 3;
 
-	const float ACCURACY_VARIANCE_CONFIDENCE = 1.0;
+	const float ACCURACY_VARIANCE_CONFIDENCE = 0.1f;
 
 	struct Kalman_State
 	{
