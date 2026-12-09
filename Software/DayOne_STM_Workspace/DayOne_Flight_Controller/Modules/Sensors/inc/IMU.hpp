@@ -5,13 +5,14 @@
 #include "Sensor.hpp"
 #include <cstdint>
 #include "Configuration/inc/Sensor_Settings.hpp"
+#include "Utilities/inc/Vectors.hpp"
 
 constexpr uint8_t IMU_BUFFER_SIZE = 13;
 
 struct IMU_Measurement
 {
-	float acc_x, acc_y, acc_z;
-	float gyro_x, gyro_y, gyro_z;
+	Vector3D acc;
+	Vector3D gyro;
 };
 
 class IMU: public Sensor<IMU_BUFFER_SIZE>

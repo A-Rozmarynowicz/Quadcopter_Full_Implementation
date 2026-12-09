@@ -132,34 +132,28 @@ bool State_Estimator::GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 
 void State_Estimator::Sensor_Timer_Callback_Half_Cycle()
 {
-	if (imu_measurement_ready && magnetometer_measurement_ready)
-	{
-		if (current_imu_ticks < current_magnetometer_ticks) // najpierw był imu
-		{
-			uint32_t dt_ticks = current_imu_ticks - last_imu_ticks;
-			float dt = dt_ticks * 0.001f;
-			_fuse_imu();
-			dt_ticks = HAL_
-		}
-	}
-
-
 	if (imu_measurement_ready)
 	{
-		_fuse_imu();
-		imu_measurement_ready = false;
+		uint32_t dt_ticks = current_imu_ticks - last_imu_ticks;
+		float dt1 = dt_ticks * 0.001f;
+		float dt2 = dt1*dt1;
+		float dt3 = dt2*dt1;
+		float dt4 = dt2*dt2;
+		float dt5 = dt3*dt2;
+		float dt_array[DT_POWER_ARRAY_LENGTH] = {
+				dt1,
+				dt2,
+				dt3,
+				dt4,
+				dt5
+		};
+		_fuse_imu(1.0, dt_array);
+
+		last_imu_ticks = current_imu_ticks;
 	}
 	else
 	{
-		int check = 2+5;
-	}
-	if (magnetometer_measurement_ready)
-	{
-		_fuse_magnetometer();
-		magnetometer_measurement_ready = false;
-	}
-	else
-	{
+		int check = 1+4;
 	}
 }
 

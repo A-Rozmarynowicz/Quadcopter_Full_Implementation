@@ -6,6 +6,7 @@
 #include "State_Estimation/inc/Kalman_Filter.hpp"
 #include "Communication/inc/Bus_Structures.hpp"
 #include "State_Estimation/inc/Measurement_Utils.hpp"
+#include "Utilities/inc/Vectors.hpp"
 
 class State_Estimator
 {
@@ -32,7 +33,7 @@ private:
 	uint32_t current_linear_ticks = 0;
 
 	IMU_Measurement last_imu_measurement;
-	Magnetometer_Measurement last_magnetometer_measurement;
+	Vector3D last_magnetometer_measurement;
 	bool imu_measurement_ready = false;
 	bool magnetometer_measurement_ready = false;
 

@@ -272,19 +272,19 @@ bool IMU::Parse_Measurement(uint8_t *received_data, uint8_t size)
 					<< 8)
 					| received_data[static_cast<uint8_t>(IMU_MEASUREMENT_DATA_LAYOUT::OUTZ_L_G)]);
 
-	current_measurement.acc_x = static_cast<float>(raw_A_x) * acc_sensitivity_g;
+	current_measurement.acc.x = static_cast<float>(raw_A_x) * acc_sensitivity_g;
 
-	current_measurement.acc_y = static_cast<float>(raw_A_y) * acc_sensitivity_g;
+	current_measurement.acc.y = static_cast<float>(raw_A_y) * acc_sensitivity_g;
 
-	current_measurement.acc_z = static_cast<float>(raw_A_z) * acc_sensitivity_g;
+	current_measurement.acc.z = static_cast<float>(raw_A_z) * acc_sensitivity_g;
 
-	current_measurement.gyro_x = static_cast<float>(raw_G_x)
+	current_measurement.gyro.x = static_cast<float>(raw_G_x)
 			* gyro_sensitivity_dps;
 
-	current_measurement.gyro_y = static_cast<float>(raw_G_y)
+	current_measurement.gyro.y = static_cast<float>(raw_G_y)
 			* gyro_sensitivity_dps;
 
-	current_measurement.gyro_z = static_cast<float>(raw_G_z)
+	current_measurement.gyro.z = static_cast<float>(raw_G_z)
 			* gyro_sensitivity_dps;
 
 	data_ready = true;
