@@ -5,13 +5,9 @@
 #include "Sensor.hpp"
 #include <cstdint>
 #include "Configuration/inc/Sensor_Settings.hpp"
+#include "Utilities/inc/Vectors.hpp"
 
 constexpr uint8_t MAGNETOMETER_BUFFER_SIZE = 13;
-
-struct Magnetometer_Measurement
-{
-	float mag_x, mag_y, mag_z;
-};
 
 struct Raw_Magnetic_Value
 {
@@ -46,7 +42,8 @@ private:
 	Raw_Magnetic_Value set_raw_measurement;
 	Raw_Magnetic_Value reset_raw_measurement;
 
-	Magnetometer_Measurement current_measurement;
+	Vector3D current_measurement;
+	Vector3D magnetic_offset;
 
 	uint8_t Get_Update_Rate_Command();
 	HAL_StatusTypeDef Handle_Update_Rate_Registers();
@@ -80,6 +77,8 @@ public:
 	void Task_Perform_Transaction() override;
 
 	void Data_Ready_EXTI_Handler();
-	bool Get_Measurement(Magnetometer_Measurement &meas);
+	bool Get_Measured_Direction(Vector3D &dir);
+
+	bool Set_Magnetic_Offset(Vector3D& offset);
 };
 #endif

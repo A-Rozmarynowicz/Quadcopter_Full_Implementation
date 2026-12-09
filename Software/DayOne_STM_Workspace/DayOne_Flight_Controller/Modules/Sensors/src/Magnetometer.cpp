@@ -470,15 +470,15 @@ bool Magnetometer::Store_Measurement(
 
 bool Magnetometer::Parse_Data()
 {
-	current_measurement.mag_x = (static_cast<float>(set_raw_measurement.x)
+	current_measurement.x = (static_cast<float>(set_raw_measurement.x)
 			- static_cast<float>(reset_raw_measurement.x))
 			/ (2.0f * MAG_SENSITIVITY);
 
-	current_measurement.mag_y = (static_cast<float>(set_raw_measurement.y)
+	current_measurement.y = (static_cast<float>(set_raw_measurement.y)
 			- static_cast<float>(reset_raw_measurement.y))
 			/ (2.0f * MAG_SENSITIVITY);
 
-	current_measurement.mag_z = (static_cast<float>(set_raw_measurement.z)
+	current_measurement.z = (static_cast<float>(set_raw_measurement.z)
 			- static_cast<float>(reset_raw_measurement.z))
 			/ (2.0f * MAG_SENSITIVITY);
 
@@ -486,14 +486,20 @@ bool Magnetometer::Parse_Data()
 	return true;
 }
 
-bool Magnetometer::Get_Measurement(Magnetometer_Measurement &meas)
+bool Magnetometer::Get_Measured_Direction(Vector3D &dir)
 {
-	if (data_ready)
+	if (!data_ready)
 	{
-		meas = current_measurement;
-		data_ready = false;
-		return true;
+		return false;
 	}
 
-	return false;
+
+	data_ready = false;
+	return true;
 }
+
+bool Magnetometer::Set_Magnetic_Offset(Vector3D& offset)
+{
+	magnetic_offset = offset;
+}
+
