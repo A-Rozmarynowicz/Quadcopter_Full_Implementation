@@ -3,7 +3,7 @@ clear;
 port = "COM8";
 baudrate = 115200;
 
-% s = Open_Port(port, baudrate);
+s = Open_Port(port, baudrate);
 
 pause(1);
 
