@@ -23,7 +23,9 @@ private:
 	IMU_GYRO_SCALES_ENUM gyro_scale;
 	float acc_sensitivity_g;
 	float gyro_sensitivity_dps;
+
 	IMU_Measurement current_measurement;
+	IMU_Measurement acceleration_zero;
 
 	void Update_Sensitivities();
 
@@ -48,6 +50,8 @@ public:
 	void Task_Perform_Transaction() override;
 
 	bool Get_Measurement(IMU_Measurement &meas);
+
+	bool Set_Acceleration_Zero(IMU_Measurement &new_acc_zero);
 };
 
 #endif

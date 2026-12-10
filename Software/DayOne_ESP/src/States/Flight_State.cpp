@@ -51,7 +51,7 @@ void Flight_State::Task_1000ms()
 
     if (full_telemetry_requests_enabled)
     {
-        float telemetry[6] = {last_pos.x, last_pos.y, last_pos.z};
+        float telemetry[6] = {last_pos.x, last_pos.y, last_pos.z, 0.0, 0.0, 0.0};
         uint8_t single[3] = {69, 37, 67};
         ESP_MESSAGES::Send_Full_Telemetry(telemetry, single);
         // I2C_MESSAGES::Request_Full_Telemetry();

@@ -292,4 +292,9 @@ bool IMU::Parse_Measurement(uint8_t *received_data, uint8_t size)
 	return true;
 }
 
+bool IMU::Set_Acceleration_Zero(IMU_Measurement &new_acc_zero)
+{
+	acceleration_zero = new_acc_zero;
+}
+
 #pragma endregion

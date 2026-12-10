@@ -193,37 +193,37 @@ void State_Estimator::Sensor_Timer_Callback_Full_Cycle()
 void State_Estimator::_fuse_imu(float variance, float (&dt_array)[DT_POWER_ARRAY_LENGTH])
 {
 	KF_linear_x.Measurement_Received(
-			last_imu_measurement.acc_x,
+			last_imu_measurement.acc.x,
 			MEASUREMENT_ORDER::D_2TH,
 			variance,
 			dt_array);
 
 	KF_linear_y.Measurement_Received(
-			last_imu_measurement.acc_y,
+			last_imu_measurement.acc.y,
 			MEASUREMENT_ORDER::D_2TH,
 			variance,
 			dt_array);
 
 	KF_linear_z.Measurement_Received(
-			last_imu_measurement.acc_z,
+			last_imu_measurement.acc.z,
 			MEASUREMENT_ORDER::D_2TH,
 			variance,
 			dt_array);
 
 	KF_angular_x.Measurement_Received(
-			last_imu_measurement.gyro_x,
+			last_imu_measurement.gyro.x,
 			MEASUREMENT_ORDER::D_2TH,
 			variance,
 			dt_array);
 
 	KF_angular_y.Measurement_Received(
-			last_imu_measurement.gyro_y,
+			last_imu_measurement.gyro.y,
 			MEASUREMENT_ORDER::D_2TH,
 			variance,
 			dt_array);
 
 	KF_angular_z.Measurement_Received(
-			last_imu_measurement.gyro_z,
+			last_imu_measurement.gyro.z,
 			MEASUREMENT_ORDER::D_2TH,
 			variance,
 			dt_array);
