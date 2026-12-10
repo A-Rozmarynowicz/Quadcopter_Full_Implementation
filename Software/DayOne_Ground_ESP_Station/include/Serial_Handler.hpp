@@ -33,6 +33,7 @@ enum class SERIAL_COMMANDS
     QUADCOPTER_STM_RESET,
 
     GROUND_STATION_CONTINUE_FROM_INITIAL_STATE,
+    LGHS_OVERRIDE_STARTUP,
 
     ERROR = 99,
 };
@@ -42,7 +43,7 @@ struct CommandInfo {
     uint8_t expectedCount;
 };
 
-constexpr std::array<CommandInfo, 22> commandTable {{
+constexpr std::array<CommandInfo, 23> commandTable {{
     {SERIAL_COMMANDS::RELAY,                          0},
     {SERIAL_COMMANDS::MASTER_START_ALL_CONFIGURATION, 0},
     {SERIAL_COMMANDS::REQUEST_MEASUREMENTS,           0},
@@ -65,6 +66,7 @@ constexpr std::array<CommandInfo, 22> commandTable {{
     {SERIAL_COMMANDS::QUADCOPTER_ESP_RESET, 0},
     {SERIAL_COMMANDS::QUADCOPTER_STM_RESET, 0},
     {SERIAL_COMMANDS::GROUND_STATION_CONTINUE_FROM_INITIAL_STATE, 0},
+    {SERIAL_COMMANDS::LGHS_OVERRIDE_STARTUP, 0},
 }};
 
 bool Update_Serial(uint8_t& command, float (&values)[MAX_NUMBER_OF_VALUES_IN_TRANSFER], uint8_t& value_count);

@@ -37,6 +37,13 @@ void Manual_Operation_State::Handle_Serial_Message(uint8_t command, const float 
             }
             break;
 
+        case static_cast<uint8_t>(SERIAL_COMMANDS::LGHS_OVERRIDE_STARTUP):
+            if (value_count == 0) {
+                ESP_MESSAGES::Send_Override_Startup();
+                Serial.printf("Overriding startup\n");
+            }
+            break;
+
         case static_cast<uint8_t>(SERIAL_COMMANDS::LGHS_UWB_SETTINGS_SET):
             if (value_count == 4) {
                 uint8_t receiver = static_cast<uint8_t>(values[0]);
