@@ -26,10 +26,6 @@ void Flight_State::Task_5ms()
 
 void Flight_State::Task_10ms()
 {
-    if (full_telemetry_requests_enabled)
-    {
-        Parse_STM_Telemetry();
-    }
 }
 
 void Flight_State::Task_20ms()
@@ -39,7 +35,10 @@ void Flight_State::Task_20ms()
 
 void Flight_State::Task_100ms()
 {
-
+    if (full_telemetry_requests_enabled)
+    {
+        Parse_STM_Telemetry();
+    }
 }
 
 void Flight_State::Task_400ms()
@@ -52,7 +51,10 @@ void Flight_State::Task_1000ms()
 
     if (full_telemetry_requests_enabled)
     {
-        I2C_MESSAGES::Request_Full_Telemetry();
+        float telemetry[6] = {last_pos.x, last_pos.y, last_pos.z};
+        uint8_t single[3] = {69, 37, 67};
+        ESP_MESSAGES::Send_Full_Telemetry(telemetry, single);
+        // I2C_MESSAGES::Request_Full_Telemetry();
     }
 }
 
@@ -98,9 +100,9 @@ uint8_t Flight_State::Parse_Measurements()
     if (penalty < MAX_MISSING_LGHS_PENALTY)
     {
         // I2C_MESSAGES::Send_Current_Position(current_calculated_position);
-        Position pos1 = current_calculated_position - pos_zero;
-        float mag = sqrt(pos1.x*pos1.x + pos1.y*pos1.y + pos1.z*pos1.z);
-        Serial.printf("SENT: x = %0.2f, y = %0.2f, z = %0.2f || R = %0.2f\n", pos1.x, pos1.y, pos1.z, mag);
+        last_pos = current_calculated_position - pos_zero;
+        float mag = sqrt(last_pos.x*last_pos.x + last_pos.y*last_pos.y + last_pos.z*last_pos.z);
+        Serial.printf("SENT: x = %0.2f, y = %0.2f, z = %0.2f || R = %0.2f\n", last_pos.x, last_pos.y, last_pos.z, mag);
         // Serial.printf("SENT: x = %0.2f, y = %0.2f, z = %0.2f \n", current_calculated_position.x, current_calculated_position.y, current_calculated_position.z);
     }
     return penalty;

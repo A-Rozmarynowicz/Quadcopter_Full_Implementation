@@ -120,6 +120,7 @@ public:
     void Task_400ms() override;
     void Task_1000ms() override;
 private:
+    Position last_pos;
     uint16_t total_penalty = 0;
     bool full_telemetry_requests_enabled = false;
 
