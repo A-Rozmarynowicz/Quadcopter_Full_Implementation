@@ -19,6 +19,7 @@ uint8_t Calculate_Position(
 
     uint8_t missing_lghs_penalty = Get_Averaged_Results(uwb_stacks, average_distances);
     Estimate_Position_Initial_Point(average_distances, estimated_position);
+    estimated_position.z = 0.0;
     Optimize_Position(average_distances, lighthouse_positions_by_indices, weights, estimated_position, position);
     return missing_lghs_penalty;
 }
