@@ -42,7 +42,7 @@ void setup() {
     Initialize_I2C();
     Initialize_UWB();
     state_machine.State_Machine_Initialize();
-    Serial.println("Initialization complete\n");
+    Serial.println("Initialization complete: drone\n");
 }
 
 void loop() {

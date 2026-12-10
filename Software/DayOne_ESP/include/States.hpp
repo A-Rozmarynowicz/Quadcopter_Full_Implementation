@@ -122,7 +122,7 @@ public:
 private:
     Position last_pos;
     uint16_t total_penalty = 0;
-    bool full_telemetry_requests_enabled = false;
+    bool full_telemetry_requests_enabled = true;
 
     void Handle_Ready_Measurements();
     uint8_t Parse_Measurements();

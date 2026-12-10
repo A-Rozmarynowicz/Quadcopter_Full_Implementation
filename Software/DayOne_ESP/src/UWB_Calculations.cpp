@@ -3,6 +3,7 @@
 #include "Positioning_Algebra_5LGHS.hpp"
 #include "Positioning_Algebra_5LGHS_2D.hpp"
 #include "Position_Optimizer.hpp"
+#include "Configuration.hpp"
 
 Position current_calculated_position;
 Position position_zero;
@@ -154,15 +155,16 @@ bool _estimate_position_from_average_ranges(const UWB_Measurement (&measurements
 
 bool _estimate_position_from_5_measurements(const UWB_Measurement (&measurements)[NUMBER_OF_LIGHTHOUSES], Position &position)
 {
-    #ifdef SETUP_2D
+    // #ifdef SETUP_2D
         #if (NUMBER_OF_LIGHTHOUSES == 5)
             ALGEBRA_5LGHS_2D::Estimate_Position(measurements, position);
         #endif
-    #endif
+    // #endif
 
     #ifdef SETUP_3D
         #if (NUMBER_OF_LIGHTHOUSES == 5)
-            ALGEBRA_5LGHS::Estimate_Position(measurements, position);
+        ALGEBRA_5LGHS::Estimate_Position(measurements, position);
+        Serial.printf("CIPKA: x=%0.2f\n", position.x);
         #endif
     #endif
 

@@ -2,6 +2,7 @@
 #include "UWB.hpp"
 #include "Positioning_Algebra_4LGHS.hpp"
 #include "Positioning_Algebra_5LGHS.hpp"
+#include "Positioning_Algebra_5LGHS_2D.hpp"
 #include "Interface.hpp"
 
 void Request_LGHS_Positions_State::Enter()
@@ -94,9 +95,17 @@ void Request_LGHS_Positions_State::Handle_Increment_Next_LGH_Query()
                     lighthouse_positions_by_indices
                 );
         #elif NUMBER_OF_LIGHTHOUSES == 5
-                ALGEBRA_5LGHS::Build_Constant_Matrices(
-                    lighthouse_positions_by_indices
-                );
+                #ifdef SETUP_3D
+                    ALGEBRA_5LGHS::Build_Constant_Matrices(
+                        lighthouse_positions_by_indices
+                    );
+                #endif
+
+                #ifdef SETUP_2D
+                    ALGEBRA_5LGHS_2D::Build_Constant_Matrices(
+                        lighthouse_positions_by_indices
+                    );
+                #endif
         #else
             #error "Unsupported NUMBER_OF_LIGHTHOUSES configuration"
         #endif

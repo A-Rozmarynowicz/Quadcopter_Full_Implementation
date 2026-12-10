@@ -43,12 +43,12 @@ void Flight_State::Task_100ms()
 
 void Flight_State::Task_400ms()
 {
-    Handle_Ready_Measurements();
 }
 
 void Flight_State::Task_1000ms()
 {
 
+    Handle_Ready_Measurements();
     if (full_telemetry_requests_enabled)
     {
         float telemetry[6] = {last_pos.x, last_pos.y, last_pos.z, 0.0, 0.0, 0.0};
@@ -100,7 +100,7 @@ uint8_t Flight_State::Parse_Measurements()
     if (penalty < MAX_MISSING_LGHS_PENALTY)
     {
         // I2C_MESSAGES::Send_Current_Position(current_calculated_position);
-        last_pos = current_calculated_position - pos_zero;
+        last_pos = current_calculated_position;//- pos_zero;
         float mag = sqrt(last_pos.x*last_pos.x + last_pos.y*last_pos.y + last_pos.z*last_pos.z);
         Serial.printf("SENT: x = %0.2f, y = %0.2f, z = %0.2f || R = %0.2f\n", last_pos.x, last_pos.y, last_pos.z, mag);
         // Serial.printf("SENT: x = %0.2f, y = %0.2f, z = %0.2f \n", current_calculated_position.x, current_calculated_position.y, current_calculated_position.z);
@@ -143,6 +143,7 @@ void Flight_State::Parse_ESP_Messages()
     case ESP_Data_Commands::GROUND_STATION_ENABLE_FULL_TELEMETRY_REQUESTS:
         esp_receive_queue.pop(packet);
         full_telemetry_requests_enabled = static_cast<bool>(packet.data[ESP_Data_Setup::SINGLE_0]);
+        Serial.printf("TELEMETRY: %d\n", packet.data[ESP_Data_Setup::SINGLE_0]);
         break;
 
     default:

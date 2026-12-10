@@ -16,11 +16,12 @@ float ALGEBRA_5LGHS_2D::ATB_vector[2] = {0};
 bool ALGEBRA_5LGHS_2D::Build_Constant_Matrices(
     Position (&lghs_positions)[5])
 {
-    _build_a_matrix(lghs_positions);
-    _build_at_matrix();
-    _build_ata_matrix();
+    ALGEBRA_5LGHS_2D::_build_a_matrix(lghs_positions);
+    ALGEBRA_5LGHS_2D::_build_at_matrix();
+    ALGEBRA_5LGHS_2D::_build_ata_matrix();
 
-    if (_build_ata_inv_matrix() != 0) {
+    if (ALGEBRA_5LGHS_2D::_build_ata_inv_matrix() != 0) {
+        Serial.println("ATA INV FAILED!");
         return false;
     }
 

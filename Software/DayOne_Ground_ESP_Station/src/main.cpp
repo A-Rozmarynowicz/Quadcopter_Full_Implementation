@@ -9,7 +9,7 @@ void setup() {
   Serial.begin(115200);
   Initialize_ESP_Communication();
   state_machine.State_Machine_Initialize();
-  Serial.print("Initialization complete\n");
+  Serial.print("Initialization complete: ground station\n");
 }
 
 void loop() {

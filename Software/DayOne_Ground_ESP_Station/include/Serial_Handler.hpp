@@ -43,7 +43,7 @@ struct CommandInfo {
     uint8_t expectedCount;
 };
 
-constexpr std::array<CommandInfo, 23> commandTable {{
+constexpr std::array<CommandInfo, 24> commandTable {{
     {SERIAL_COMMANDS::RELAY,                          0},
     {SERIAL_COMMANDS::MASTER_START_ALL_CONFIGURATION, 0},
     {SERIAL_COMMANDS::REQUEST_MEASUREMENTS,           0},
@@ -59,6 +59,7 @@ constexpr std::array<CommandInfo, 23> commandTable {{
     {SERIAL_COMMANDS::LGHS_UWB_SETTINGS_SET, 4},
     {SERIAL_COMMANDS::HEARTBEAT, 0},
     {SERIAL_COMMANDS::QUADCOPTER_INIT, 0},
+    {SERIAL_COMMANDS::QUADCOPTER_ENABLE_FULL_TELEMETRY_REQUESTS, 1},
     {SERIAL_COMMANDS::QUADCOPTER_HOVER, 1},
     {SERIAL_COMMANDS::QUADCOPTER_LAND, 0},
     {SERIAL_COMMANDS::QUADCOPTER_EMERGENCY_TOTAL_STOP, 0},
