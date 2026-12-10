@@ -4,7 +4,7 @@
 
 namespace
 {
-    constexpr int MAX_ITERATIONS = 10;
+    constexpr int MAX_ITERATIONS = 20;
     constexpr int MAX_DAMPING_TRIALS = 6;
 
     constexpr float POSITION_TOLERANCE = 1e-4f;
