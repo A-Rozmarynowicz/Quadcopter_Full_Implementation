@@ -78,7 +78,7 @@ The current 3D model of the quadcopter is visible in Figure 3.
 - An STM32F4 is used as the main MCU.
 - An ESP32 onboard provides communication with a ground station and a custom positioning system (described later).
 - IMU and a magnetometer support the positioning system in state estimation.
-- Power source is a 680mAh, 3S, LiHV, lightweight, and small battery.
+- Power source is a 680mAh, 3S, LiHV battery.
 - Propellers are mounted on BLDC motors for high efficiency and power.
 - The onboard power converter steps the voltage down to 3.3V.
 - Safety measures are implemented to protect the device from overcurrent, overvoltage, reverse polarity, and ESD events.
