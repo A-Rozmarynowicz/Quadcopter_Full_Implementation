@@ -44,7 +44,6 @@ namespace ESP_MESSAGES
 };
 
 
-
 extern Queue<ESP_Packet, ESP_TRANSMIT_QUEUE_SIZE> esp_transmit_queue;
 
 void Initialize_ESP_Communication();

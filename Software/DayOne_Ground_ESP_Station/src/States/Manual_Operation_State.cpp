@@ -16,6 +16,14 @@ void Manual_Operation_State::Receive_Callback(ESP_Packet& esp_packet)
     {
         Serial.printf("Current state of lgh: %d is %d\n", esp_packet.data[ESP_Data_Setup::TRANSMITTER_ID], esp_packet.data[ESP_Data_Setup::SINGLE_0]);
     }
+    if (esp_packet.data[ESP_Data_Setup::COMMAND] == ESP_Data_Commands::GROUND_STATION_FULL_TELEMETRY_TRANSFER)
+    {
+        float x, y, z;
+        memcpy(&x, &(esp_packet.data[ESP_Data_Setup::QUAD_0]), sizeof(float));
+        memcpy(&y, &(esp_packet.data[ESP_Data_Setup::QUAD_1]), sizeof(float));
+        memcpy(&z, &(esp_packet.data[ESP_Data_Setup::QUAD_2]), sizeof(float));
+        Serial.printf("Current tag's position: x=%0.2fm, y=%0.2fm, z=%0.2fm\n", x, y, z);
+    }
 }
 
 void Manual_Operation_State::Handle_Serial_Message(uint8_t command, const float (&values)[MAX_NUMBER_OF_VALUES_IN_TRANSFER], uint8_t value_count)
