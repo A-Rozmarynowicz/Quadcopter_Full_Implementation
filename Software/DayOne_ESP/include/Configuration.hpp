@@ -2,6 +2,8 @@
 #define CONFIGURATION_HPP
 
 #define NUMBER_OF_LIGHTHOUSES 5
+#define SETUP_2D
+// #define SETUP_3D
 
 #include <Arduino.h>
 #include <WiFi.h>
