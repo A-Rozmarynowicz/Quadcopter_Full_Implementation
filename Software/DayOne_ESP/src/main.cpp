@@ -11,6 +11,7 @@ void Task_5ms();
 void Task_10ms();
 void Task_20ms();
 void Task_100ms();
+void Task_400ms();
 void Task_1000ms();
 
 
@@ -21,6 +22,7 @@ Timer_Handler::Timer_Config configs[] =
     { 10,   Task_10ms   },
     { 20,   Task_20ms  },
     { 100,  Task_100ms },
+    { 400,  Task_400ms },
     { 1000, Task_1000ms    }
 };
 
@@ -75,6 +77,11 @@ void Task_100ms()
 {
     state_machine.Task_100ms();
     LED_Blink_Task();
+}
+
+void Task_400ms()
+{
+    state_machine.Task_400ms();
 }
 
 void Task_1000ms()

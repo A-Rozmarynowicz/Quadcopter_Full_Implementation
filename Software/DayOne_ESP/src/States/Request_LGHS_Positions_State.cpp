@@ -44,6 +44,11 @@ void Request_LGHS_Positions_State::Task_100ms()
     Check_For_Position_Response();
 }
 
+void Request_LGHS_Positions_State::Task_400ms()
+{
+    Check_For_Position_Response();
+}
+
 void Request_LGHS_Positions_State::Task_1000ms()
 {
     missed_responses_counter++;

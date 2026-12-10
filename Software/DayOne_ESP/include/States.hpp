@@ -46,6 +46,7 @@ public:
     virtual void Task_10ms() = 0;
     virtual void Task_20ms() = 0;
     virtual void Task_100ms() = 0;
+    virtual void Task_400ms() = 0;
     virtual void Task_1000ms() = 0;
 };
 
@@ -65,6 +66,7 @@ public:
     void Task_10ms() override;
     void Task_20ms() override;
     void Task_100ms() override;
+    void Task_400ms() override;
     void Task_1000ms() override;
 
 private:
@@ -87,6 +89,7 @@ public:
     void Task_10ms() override;
     void Task_20ms() override;
     void Task_100ms() override;
+    void Task_400ms() override;
     void Task_1000ms() override;
 
 private:
@@ -114,6 +117,7 @@ public:
     void Task_10ms() override;
     void Task_20ms() override;
     void Task_100ms() override;
+    void Task_400ms() override;
     void Task_1000ms() override;
 private:
     uint16_t total_penalty = 0;
@@ -142,6 +146,7 @@ public:
     void Task_10ms() override;
     void Task_20ms() override;
     void Task_100ms() override;
+    void Task_400ms() override;
     void Task_1000ms() override;
 };
 

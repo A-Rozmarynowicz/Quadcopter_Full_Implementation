@@ -38,6 +38,11 @@ void Emergency_State::Task_100ms()
 
 }
 
+void Emergency_State::Task_400ms()
+{
+
+}
+
 void Emergency_State::Task_1000ms()
 {
     I2C_MESSAGES::Send_Emergency_Total_Stop();

@@ -36,6 +36,10 @@ void Initial_State::Task_100ms()
     Check_For_Wakeup_Response();
 }
 
+void Initial_State::Task_400ms()
+{
+}
+
 void Initial_State::Task_1000ms()
 {
     Position p;

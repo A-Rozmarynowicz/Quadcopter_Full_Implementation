@@ -42,9 +42,14 @@ void Flight_State::Task_100ms()
 
 }
 
-void Flight_State::Task_1000ms()
+void Flight_State::Task_400ms()
 {
     Handle_Ready_Measurements();
+}
+
+void Flight_State::Task_1000ms()
+{
+
     if (full_telemetry_requests_enabled)
     {
         I2C_MESSAGES::Request_Full_Telemetry();
@@ -67,15 +72,28 @@ void Flight_State::Handle_Ready_Measurements()
 }
 
 Position pos_zero;
-bool trr = false;
+uint8_t trr_counter = 0;
+uint8_t trr_max = 5;
 uint8_t Flight_State::Parse_Measurements()
 {
     uint8_t penalty = Calculate_Position(uwb_measurement_stacks, current_calculated_position);
 
-    if (penalty == 0 && !trr)
+    if (trr_counter < trr_max)
     {
-        trr = true;
-        pos_zero = current_calculated_position;
+        if (penalty != 0)
+        {
+            return penalty;
+        }
+        trr_counter++;
+        pos_zero = pos_zero + current_calculated_position;
+        if (trr_counter >= trr_max)
+        {
+            pos_zero.x = pos_zero.x / trr_counter;
+            pos_zero.y = pos_zero.y / trr_counter;
+            pos_zero.z = pos_zero.z / trr_counter;
+        }
+        Serial.printf("POS ZERO: x = %0.2f, y = %0.2f, z = %0.2f \n", pos_zero.x, pos_zero.y, pos_zero.z);
+        return 0;
     }
     if (penalty < MAX_MISSING_LGHS_PENALTY)
     {

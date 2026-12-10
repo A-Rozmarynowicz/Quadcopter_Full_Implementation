@@ -65,6 +65,11 @@ void State_Machine::Task_100ms()
     current_state->Task_100ms();
 }
 
+void State_Machine::Task_400ms()
+{
+    current_state->Task_400ms();
+}
+
 void State_Machine::Task_1000ms()
 {
     current_state->Task_1000ms();
